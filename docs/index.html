@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cedar Grove Co-op · parent portal prototype</title>
+<meta name="description" content="A clickable prototype of a redesigned homeschool co-op parent portal. Sample data only.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+  html, body { margin: 0; background: #f3f4f7; }
+  .stage.phone { min-height: 100vh; display: flex; justify-content: center; align-items: flex-start; padding: 32px 16px 96px; box-sizing: border-box; background: #e6e8ee; }
+  .stage.phone > * { box-shadow: 0 20px 60px rgba(23, 26, 51, 0.18); border-radius: 28px; overflow: hidden; }
+  #screens-btn { position: fixed; left: 16px; bottom: 16px; z-index: 1000; display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 18px; border: none; border-radius: 999px; background: #171a33; color: #fff; font: 600 14px Inter, system-ui, sans-serif; box-shadow: 0 8px 24px rgba(23, 26, 51, 0.25); cursor: pointer; }
+  #screens-panel { position: fixed; left: 16px; bottom: 72px; z-index: 1000; width: 300px; max-height: calc(100vh - 100px); overflow: auto; padding: 16px; border-radius: 16px; background: #fff; border: 1px solid #e3e5eb; box-shadow: 0 16px 48px rgba(23, 26, 51, 0.2); font-family: Inter, system-ui, sans-serif; color: #171a33; }
+  #screens-panel[hidden] { display: none; }
+  #screens-panel h2 { margin: 0 0 4px; font-size: 15px; }
+  #screens-panel p.note { margin: 0 0 12px; font-size: 12px; line-height: 1.5; color: #555b6c; }
+  #screens-panel h3 { margin: 14px 0 6px; font-size: 12px; font-weight: 600; color: #555b6c; text-transform: uppercase; letter-spacing: .04em; }
+  #screens-panel a { display: block; padding: 7px 10px; border-radius: 8px; color: #171a33; text-decoration: none; font-size: 14px; }
+  #screens-panel a:hover { background: #f3f4f7; }
+  #screens-panel a[aria-current="page"] { background: #eef0fd; color: #3a47b8; font-weight: 600; }
+  @media print { #screens-btn, #screens-panel { display: none; } }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<button id="screens-btn" type="button" aria-expanded="false" aria-controls="screens-panel">☰ All screens</button>
+<nav id="screens-panel" aria-label="All screens" hidden>
+  <h2>Cedar Grove Co-op prototype</h2>
+  <p class="note">A clickable redesign of a homeschool co-op parent portal. Everything here is sample data. Click around, or jump to any screen below.</p>
+  <div id="screens-list"></div>
+</nav>
+<script src="boards.js"></script>
+<script>
+(function () {
+  var groups = [
+    ['Parent, desktop', ['Main', 'Schedule', 'ClassPage', 'Volunteering', 'Payments', 'Checkout', 'Registration', 'Events', 'LunchOrder', 'Messages', 'Resources', 'DocViewer', 'Account', 'SignIn']],
+    ['Parent, phone', ['MobileHome', 'MobileSchedule', 'MobileShift', 'MobilePay', 'MobileMore']],
+    ['Admin (best guess)', ['Admin']],
+    ['Marketing', ['Promos']]
+  ];
+  var list = document.getElementById('screens-list');
+  groups.forEach(function (g) {
+    var h = document.createElement('h3'); h.textContent = g[0]; list.appendChild(h);
+    g[1].forEach(function (n) {
+      if (!window.__BOARDS[n]) return;
+      var a = document.createElement('a'); a.href = '#/' + n; a.textContent = window.__BOARDS[n].title; a.setAttribute('data-screen', n);
+      list.appendChild(a);
+    });
+  });
+  var btn = document.getElementById('screens-btn'), panel = document.getElementById('screens-panel');
+  btn.addEventListener('click', function () { var open = panel.hidden; panel.hidden = !open; btn.setAttribute('aria-expanded', String(open)); });
+  list.addEventListener('click', function () { panel.hidden = true; btn.setAttribute('aria-expanded', 'false'); });
+  window.__onScreen = function (name) {
+    list.querySelectorAll('a').forEach(function (a) { if (a.getAttribute('data-screen') === name) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  };
+})();
+</script>
+<script src="dc-lite.js"></script>
+</body>
+</html>
