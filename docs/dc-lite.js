@@ -26,7 +26,7 @@
   function schedule() {
     if (pending) return;
     pending = true;
-    requestAnimationFrame(function () { pending = false; renderPage(); });
+    Promise.resolve().then(function () { pending = false; renderPage(); });
   }
 
   function template(name) {
