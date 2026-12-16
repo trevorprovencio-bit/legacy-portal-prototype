@@ -20,6 +20,12 @@
   #screens-panel a { display: block; padding: 7px 10px; border-radius: 8px; color: #171a33; text-decoration: none; font-size: 14px; }
   #screens-panel a:hover { background: #f3f4f7; }
   #screens-panel a[aria-current="page"] { background: #eef0fd; color: #3a47b8; font-weight: 600; }
+  @media (min-width: 900px) {
+    [data-dc="Sidebar"] > aside, aside[aria-label="Admin menu"] { position: sticky; top: 0; align-self: flex-start; height: 100vh; overflow-y: auto; box-sizing: border-box; }
+    aside[aria-label="Admin menu"] { flex-basis: 248px; }
+  }
+  [data-dc="TopBar"] > div { position: sticky; top: 0; z-index: 50; }
+  @media print { [data-dc="Sidebar"] > aside, [data-dc="TopBar"] > div { position: static; height: auto; } }
   @media print { #screens-btn, #screens-panel { display: none; } }
 </style>
 </head>
